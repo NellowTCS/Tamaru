@@ -7,7 +7,7 @@ path: /
 updated: 2026-12-08
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-08T07:55:50.555Z"
+  generated_at: "2026-12-08T07:56:39.923Z"
 ---
 ---
 title: "Tamaru"
