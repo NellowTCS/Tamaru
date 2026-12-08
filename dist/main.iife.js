@@ -1,6 +1,6 @@
 var Tamaru = (function(exports) {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	//#region node_modules/@nisoku/satori/dist/satori.mjs
+	// node_modules/@nisoku/satori/dist/satori.mjs
 	var M = class {
 		constructor(e) {
 			this.config = e;
@@ -1270,8 +1270,7 @@ ${e.errors.join(`
 			}
 		};
 	}
-	//#endregion
-	//#region src/logger.ts
+	// src/logger.ts
 	const satori = Ie({
 		logLevel: "info",
 		rateLimiting: {
@@ -1290,11 +1289,9 @@ ${e.errors.join(`
 		else if (event.level === "warn") console.warn(`[${event.level.toUpperCase()}] ${event.scope}: ${event.message}${meta}`);
 		else console.log(`[${event.level.toUpperCase()}] ${event.scope}: ${event.message}${meta}`);
 	});
-	//#endregion
-	//#region styles/styles.css?inline
+	// styles/styles.css?inline
 	var styles_default = "#vt-widget-container {\n  z-index: 999999;\n  user-select: none;\n  pointer-events: none;\n  justify-content: center;\n  align-items: center;\n  width: 120px;\n  height: 120px;\n  transition: left .4s cubic-bezier(.175, .885, .32, 1.1), top .4s cubic-bezier(.175, .885, .32, 1.1), width .3s, height .3s;\n  display: flex;\n  position: fixed;\n}\n\n#vt-widget-container.is-dragging {\n  transition: width .3s, height .3s !important;\n}\n\n#vt-controls {\n  opacity: 0;\n  pointer-events: none;\n  z-index: 20;\n  gap: 8px;\n  transition: opacity .2s, transform .2s;\n  display: flex;\n  position: absolute;\n  top: 0;\n  left: 50%;\n  transform: translate(-50%) scale(.8);\n}\n\n#vt-trackball-area, #vt-controls, #vt-controls .vt-btn, #vt-viewport, #vt-mini-icon {\n  pointer-events: auto;\n}\n\n#vt-controls.vt-controls-visible {\n  opacity: 1;\n  pointer-events: auto;\n  transform: translate(-50%, -36px) scale(1);\n}\n\n#vt-widget-container.vt-stick-mode {\n  pointer-events: none;\n  z-index: 99999999;\n  transform: translate(-50%, -50%);\n  top: 50vh !important;\n  left: 50vw !important;\n}\n\n#vt-widget-container.vt-stick-mode #vt-controls {\n  display: none !important;\n}\n\n.vt-btn {\n  color: #fff;\n  cursor: pointer;\n  background: #1e293b;\n  border: 1px solid #475569;\n  border-radius: 50%;\n  justify-content: center;\n  align-items: center;\n  width: 30px;\n  height: 30px;\n  font-size: 14px;\n  display: flex;\n  box-shadow: 0 4px 6px #0000004d;\n}\n\n#vt-drag-handle {\n  cursor: grab;\n}\n\n#vt-drag-handle:active {\n  cursor: grabbing;\n}\n\n#vt-trackball-area {\n  background: #1a1a1a;\n  border-radius: 50%;\n  justify-content: center;\n  align-items: center;\n  width: 120px;\n  height: 120px;\n  transition: all .3s;\n  display: flex;\n  position: relative;\n  box-shadow: 0 10px 25px #00000080, inset 0 2px 5px #ffffff1a, inset 0 -2px 5px #00000080;\n}\n\n#vt-viewport {\n  z-index: 10;\n  cursor: grab;\n  touch-action: none;\n  border-radius: 50%;\n  position: absolute;\n  inset: 0;\n}\n\n#vt-viewport:active {\n  cursor: grabbing;\n}\n\n#vt-sphere {\n  background-color: var(--vt-sphereColor);\n  border-radius: 50%;\n  width: 100px;\n  height: 100px;\n  position: relative;\n  overflow: hidden;\n}\n\n#vt-texture {\n  background-color: var(--vt-textureColor);\n  background-image: url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E\");\n  background-position: 0 0;\n  background-size: 150px 150px;\n  transition: background-position .1s linear;\n  position: absolute;\n  inset: -50px;\n}\n\n#vt-shading {\n  pointer-events: none;\n  background: radial-gradient(circle at 30px 30px, var(--vt-shadingLight) 0%, transparent 50%, var(--vt-shadingDark) 100%);\n  width: 100%;\n  height: 100%;\n  box-shadow: inset -10px -10px 20px var(--vt-shadingDark), inset 0 0 10px var(--vt-shadingDark), inset 5px 5px 10px var(--vt-shadingLight);\n  border-radius: 50%;\n  position: absolute;\n  top: 0;\n  left: 0;\n}\n\n#vt-widget-container.vt-mini {\n  width: 48px;\n  height: 48px;\n}\n\n#vt-widget-container.vt-mini #vt-trackball-area {\n  cursor: pointer;\n  width: 48px;\n  height: 48px;\n}\n\n#vt-widget-container.vt-mini #vt-sphere, #vt-widget-container.vt-mini #vt-viewport {\n  display: none;\n}\n\n#vt-mini-icon {\n  background: radial-gradient(circle at 30% 30%, var(--vt-miniIcon), var(--vt-sphereColor));\n  width: 20px;\n  height: 20px;\n  box-shadow: 0 0 8px var(--vt-glow), inset -2px -2px 4px #00000080;\n  border-radius: 50%;\n  display: none;\n}\n\n#vt-widget-container.vt-mini #vt-mini-icon {\n  display: block;\n}\n";
-	//#endregion
-	//#region src/domManager.ts
+	// src/domManager.ts
 	function createWidgetContainer() {
 		const container = document.createElement("div");
 		container.id = "vt-widget-container";
@@ -1341,8 +1338,7 @@ ${e.errors.join(`
 			document.head.appendChild(hideStyle);
 		}
 	}
-	//#endregion
-	//#region src/trackball.ts
+	// src/trackball.ts
 	function applyMovement(state, dx, dy, scrollCallback, updateTexture, sensitivity = 1.8) {
 		const scrollSensitivity = sensitivity;
 		scrollCallback(-dx * scrollSensitivity, -dy * scrollSensitivity);
@@ -1378,8 +1374,7 @@ ${e.errors.join(`
 			top
 		};
 	}
-	//#endregion
-	//#region src/types.ts
+	// src/types.ts
 	const DEFAULT_CONFIG = {
 		sound: false,
 		rollSoundLevel: .45,
@@ -1398,8 +1393,7 @@ ${e.errors.join(`
 		stickModeTargetCycleKey: "Shift",
 		stickModeCycleSnap: true
 	};
-	//#endregion
-	//#region src/themeLoader.ts
+	// src/themeLoader.ts
 	const themes = {
 		default: {
 			name: "Default",
@@ -1482,8 +1476,7 @@ ${e.errors.join(`
 	function updateTexture(texture, x, y) {
 		texture.style.backgroundPosition = `${x}px ${y}px`;
 	}
-	//#endregion
-	//#region src/scrollEngine.ts
+	// src/scrollEngine.ts
 	function markScrollbarHidden(el) {
 		if (!el) return;
 		el.setAttribute("data-vt-hide-scrollbar", "1");
@@ -1635,8 +1628,7 @@ ${e.errors.join(`
 			});
 		}
 	}
-	//#endregion
-	//#region src/controlsManager.ts
+	// src/controlsManager.ts
 	function setControlsVisible(controls, visible) {
 		if (visible) {
 			if (!controls.classList.contains("vt-controls-visible")) {
@@ -1662,8 +1654,7 @@ ${e.errors.join(`
 			if (!container.matches(":hover") && !controls.matches(":hover")) setControlsVisible(controls, false);
 		}, 350);
 	}
-	//#endregion
-	//#region node_modules/tactus/dist/index.mjs
+	// node_modules/tactus/dist/index.mjs
 	const HAPTIC_ID = "___haptic-switch___";
 	const HAPTIC_DURATION_MS = 10;
 	function isIOS$1() {
@@ -1704,8 +1695,7 @@ ${e.errors.join(`
 		} else if (navigator?.vibrate) navigator.vibrate(duration);
 		else labelElement?.click();
 	}
-	//#endregion
-	//#region src/hapticEngine.ts
+	// src/hapticEngine.ts
 	let lastHapticAt = 0;
 	function isIOSLike() {
 		if (typeof navigator === "undefined") return false;
@@ -1738,8 +1728,7 @@ ${e.errors.join(`
 			if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(duration);
 		}
 	}
-	//#endregion
-	//#region src/sound.ts
+	// src/sound.ts
 	const SPIN_MIN_INTERVAL_MS = 22;
 	const SOUND_VAR = .12;
 	var AudioEngine = class {
@@ -2039,8 +2028,7 @@ ${e.errors.join(`
 		if (config.sound) playSound(event, config, options);
 		if (config.haptics) triggerHaptic(event);
 	}
-	//#endregion
-	//#region src/physicsEngine.ts
+	// src/physicsEngine.ts
 	function createPhysicsLoop(state, isTrackballDragging, tamaruPaused, applyMovement, updateTexture, config, container, feedback) {
 		let wasStopped = true;
 		let lastSpinFeedbackAt = 0;
@@ -2069,8 +2057,7 @@ ${e.errors.join(`
 		}
 		return physicsLoop;
 	}
-	//#endregion
-	//#region src/stickMode.ts
+	// src/stickMode.ts
 	function setupStickMode(stickBtn, container, options) {
 		let isPointerLocked = false;
 		const onMouseMove = (e) => {
@@ -2116,8 +2103,7 @@ ${e.errors.join(`
 			if (isPointerLocked) document.exitPointerLock();
 		};
 	}
-	//#endregion
-	//#region src/app.ts
+	// src/app.ts
 	var TamaruApp = class {
 		container = null;
 		config;
@@ -2420,8 +2406,7 @@ ${e.errors.join(`
 			if (this.container) this.container.style.display = "flex";
 		}
 	};
-	//#endregion
-	//#region src/main.ts
+	// src/main.ts
 	let tamaruInstance = null;
 	function initVirtualTrackball(config) {
 		if (tamaruInstance) {
@@ -2451,7 +2436,6 @@ ${e.errors.join(`
 	function hideVirtualTrackball() {
 		if (tamaruInstance) tamaruInstance.hide();
 	}
-	//#endregion
 	exports.destroyVirtualTrackball = destroyVirtualTrackball;
 	exports.hideVirtualTrackball = hideVirtualTrackball;
 	exports.initVirtualTrackball = initVirtualTrackball;
