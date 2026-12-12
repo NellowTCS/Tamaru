@@ -3,10 +3,10 @@ type: concept
 title: Configuration
 source: "https://nellowtcs.me/Tamaru/docs/config/"
 path: /config/
-updated: 2026-12-08
+updated: 2026-12-12
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-08T07:56:39.922Z"
+  generated_at: "2026-12-12T10:08:22.357Z"
 ---
 ---
 title: "Configuration"
