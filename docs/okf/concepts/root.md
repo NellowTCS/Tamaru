@@ -4,10 +4,10 @@ title: Tamaru
 description: "Skeuomorphic, momentum-based virtual trackball widget for the web"
 source: "https://nellowtcs.me/Tamaru/docs/"
 path: /
-updated: 2026-12-12
+updated: 2026-12-13
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-12T10:11:00.391Z"
+  generated_at: "2026-12-13T13:19:56.843Z"
 ---
 ---
 title: "Tamaru"
