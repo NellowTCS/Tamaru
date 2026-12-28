@@ -8,6 +8,6 @@
     "preview": "npx serve site"
   },
   "dependencies": {
-    "@mgks/docmd": "^0.10.0"
+    "@mgks/docmd": "^1.0.0"
   }
 }
