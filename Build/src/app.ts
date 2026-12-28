@@ -57,6 +57,7 @@ export class TamaruApp {
     injectStyleTag(styles as unknown as string);
     this.container = createWidgetContainer();
     document.body.appendChild(this.container);
+    if (!this.config.enabled) this.hide();
 
     this.currentLeft = window.innerWidth - 120 - 24;
     this.currentTop = window.innerHeight - 120 - 24;
@@ -439,6 +440,12 @@ export class TamaruApp {
         this.setWidgetSize(Math.max(40, Math.round(this.config.size * 0.4)));
       }
       setTimeout(this.snapToEdgeHandler, 50); // Refresh snapping after size update
+    }
+    if (typeof newConfig.enabled === "boolean") {
+      if (this.container) {
+        if (newConfig.enabled) this.show();
+        else this.hide();
+      }
     }
   }
 

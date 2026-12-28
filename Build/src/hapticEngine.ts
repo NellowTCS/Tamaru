@@ -1,18 +1,8 @@
 import { HapticEvent } from "./types";
 import { triggerHaptic as tactusTrigger } from "tactus";
+import { isIOSLike } from "./platform";
 
 let lastHapticAt = 0;
-
-function isIOSLike(): boolean {
-  if (typeof navigator === "undefined") return false;
-  const ua = navigator.userAgent || "";
-  const platform = navigator.platform || "";
-  const maxTouchPoints = navigator.maxTouchPoints || 0;
-  return (
-    /iPad|iPhone|iPod/i.test(ua) ||
-    (platform === "MacIntel" && maxTouchPoints > 1)
-  );
-}
 
 export function triggerHaptic(event: HapticEvent) {
   if (typeof document !== "undefined" && document.hidden) return;

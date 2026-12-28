@@ -2,9 +2,8 @@
   "manifest_version": 3,
   "name": "Tamaru",
   "version": "1.0.0",
-  "description": "A Chrome extension for Tamaru.",
+  "description": "A draggable, momentum-based virtual trackball widget that lets you scroll any web page with a floating trackball overlay.",
   "permissions": ["storage"],
-  "host_permissions": ["<all_urls>"],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Tamaru",

@@ -1,5 +1,6 @@
 import type { TamaruConfig } from "./types";
 import { DEFAULT_CONFIG, STORAGE_KEY } from "./types";
+import { isIOSLike } from "tamaru";
 
 const getElement = <T extends HTMLElement>(id: string) =>
   document.getElementById(id) as T;
@@ -39,6 +40,7 @@ const applyThemeClass = (theme: string) => {
 const applyConfig = (config: TamaruConfig) => {
   const cfg = { ...DEFAULT_CONFIG, ...config };
   const ids = [
+    "enabled",
     "size",
     "theme",
     "sound",
@@ -67,6 +69,7 @@ const applyConfig = (config: TamaruConfig) => {
 };
 
 const collectConfig = (): TamaruConfig => ({
+  enabled: getElement<HTMLInputElement>("enabled").checked,
   size: Number(getElement<HTMLInputElement>("size").value),
   theme: getElement<HTMLSelectElement>("theme").value,
   sound: getElement<HTMLInputElement>("sound").checked,
@@ -153,6 +156,15 @@ const autoSave = () => {
     setConfig(collectConfig());
   }, 300);
 };
+
+const hideHapticsOnDesktop = () => {
+  if (!isIOSLike()) {
+    const section = document.getElementById("hapticsSection");
+    if (section) section.style.display = "none";
+  }
+};
+
+hideHapticsOnDesktop();
 
 const init = async () => {
   const config = await getConfig();

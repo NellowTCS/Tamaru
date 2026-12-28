@@ -11,6 +11,8 @@ export type SoundEvent = "grab" | "release" | "snap" | "spin" | "stop";
 export type HapticEvent = "grab" | "release" | "snap" | "spin" | "stop";
 
 export interface TamaruConfig {
+  // Master on/off switch
+  enabled?: boolean;
   sound?: boolean;
   // 0..1 intensity multiplier for continuous rolling bed sound
   rollSoundLevel?: number;
@@ -36,6 +38,7 @@ export interface TamaruConfig {
 }
 
 export const DEFAULT_CONFIG: Required<TamaruConfig> = {
+  enabled: true,
   sound: false,
   rollSoundLevel: 0.45,
   haptics: false,

@@ -1,4 +1,6 @@
 export interface TamaruConfig {
+  // Master on/off switch
+  enabled?: boolean;
   sound?: boolean;
   rollSoundLevel?: number;
   haptics?: boolean;
@@ -17,6 +19,7 @@ export interface TamaruConfig {
 }
 
 export const DEFAULT_CONFIG: Required<TamaruConfig> = {
+  enabled: true,
   sound: false,
   rollSoundLevel: 0.45,
   haptics: false,

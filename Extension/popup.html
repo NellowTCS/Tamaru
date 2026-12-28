@@ -4,8 +4,6 @@
     <meta charset="UTF-8" />
     <title>Tamaru</title>
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap");
-
       :root {
         /* Matches Tamaru Demo exactly */
         --bg: #18181b;
@@ -458,6 +456,17 @@
         <form id="configForm">
           <section class="section">
             <div class="section-header">
+              <h2>General</h2>
+            </div>
+            <div class="card">
+              <div class="field">
+                <label for="enabled">Enabled</label>
+                <input type="checkbox" id="enabled" />
+              </div>
+            </div>
+          </section>
+          <section class="section">
+            <div class="section-header">
               <h2>Appearance</h2>
             </div>
             <div class="card">
@@ -517,7 +526,7 @@
             </div>
           </section>
 
-          <section class="section">
+          <section class="section" id="hapticsSection">
             <div class="section-header">
               <h2>Haptics</h2>
             </div>

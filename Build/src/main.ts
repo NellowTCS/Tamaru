@@ -2,6 +2,8 @@ import { mainLogger } from "./logger";
 import { TamaruConfig } from "./types";
 import { TamaruApp } from "./app";
 
+export { isIOSLike } from "./platform";
+
 let tamaruInstance: TamaruApp | null = null;
 
 export function initVirtualTrackball(config?: TamaruConfig): void {
