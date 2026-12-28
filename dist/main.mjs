@@ -1374,6 +1374,7 @@ function snapToEdge(currentLeft, currentTop, containerRect, windowWidth, windowH
 }
 // src/types.ts
 const DEFAULT_CONFIG = {
+	enabled: true,
 	sound: false,
 	rollSoundLevel: .45,
 	haptics: false,
@@ -1693,8 +1694,10 @@ function triggerHaptic$1(duration = HAPTIC_DURATION_MS) {
 	} else if (navigator?.vibrate) navigator.vibrate(duration);
 	else labelElement?.click();
 }
-// src/hapticEngine.ts
-let lastHapticAt = 0;
+// src/platform.ts
+/**
+* Detects iOS-like platforms: iPhone/iPad/iPod, or macOS with touch support
+*/
 function isIOSLike() {
 	if (typeof navigator === "undefined") return false;
 	const ua = navigator.userAgent || "";
@@ -1702,6 +1705,8 @@ function isIOSLike() {
 	const maxTouchPoints = navigator.maxTouchPoints || 0;
 	return /iPad|iPhone|iPod/i.test(ua) || platform === "MacIntel" && maxTouchPoints > 1;
 }
+// src/hapticEngine.ts
+let lastHapticAt = 0;
 function triggerHaptic(event) {
 	if (typeof document !== "undefined" && document.hidden) return;
 	const minGapMs = event === "spin" ? 120 : 35;
@@ -2144,6 +2149,7 @@ var TamaruApp = class {
 		injectStyleTag(styles_default);
 		this.container = createWidgetContainer();
 		document.body.appendChild(this.container);
+		if (!this.config.enabled) this.hide();
 		this.currentLeft = window.innerWidth - 120 - 24;
 		this.currentTop = window.innerHeight - 120 - 24;
 		this.updatePosition();
@@ -2388,6 +2394,12 @@ var TamaruApp = class {
 			if (this.container.classList.contains("vt-mini")) this.setWidgetSize(Math.max(40, Math.round(this.config.size * .4)));
 			setTimeout(this.snapToEdgeHandler, 50);
 		}
+		if (typeof newConfig.enabled === "boolean") {
+			if (this.container) {
+				if (newConfig.enabled) this.show();
+				else this.hide();
+			}
+		}
 	}
 	destroy() {
 		this.cleanupHooks.forEach((hook) => hook());
@@ -2434,6 +2446,6 @@ function destroyVirtualTrackball() {
 function hideVirtualTrackball() {
 	if (tamaruInstance) tamaruInstance.hide();
 }
-export { destroyVirtualTrackball, hideVirtualTrackball, initVirtualTrackball, updateVirtualTrackballConfig };
+export { destroyVirtualTrackball, hideVirtualTrackball, initVirtualTrackball, isIOSLike, updateVirtualTrackballConfig };
 
 //# sourceMappingURL=main.mjs.map

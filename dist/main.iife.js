@@ -1376,6 +1376,7 @@ ${e.errors.join(`
 	}
 	// src/types.ts
 	const DEFAULT_CONFIG = {
+		enabled: true,
 		sound: false,
 		rollSoundLevel: .45,
 		haptics: false,
@@ -1695,8 +1696,10 @@ ${e.errors.join(`
 		} else if (navigator?.vibrate) navigator.vibrate(duration);
 		else labelElement?.click();
 	}
-	// src/hapticEngine.ts
-	let lastHapticAt = 0;
+	// src/platform.ts
+	/**
+	* Detects iOS-like platforms: iPhone/iPad/iPod, or macOS with touch support
+	*/
 	function isIOSLike() {
 		if (typeof navigator === "undefined") return false;
 		const ua = navigator.userAgent || "";
@@ -1704,6 +1707,8 @@ ${e.errors.join(`
 		const maxTouchPoints = navigator.maxTouchPoints || 0;
 		return /iPad|iPhone|iPod/i.test(ua) || platform === "MacIntel" && maxTouchPoints > 1;
 	}
+	// src/hapticEngine.ts
+	let lastHapticAt = 0;
 	function triggerHaptic(event) {
 		if (typeof document !== "undefined" && document.hidden) return;
 		const minGapMs = event === "spin" ? 120 : 35;
@@ -2146,6 +2151,7 @@ ${e.errors.join(`
 			injectStyleTag(styles_default);
 			this.container = createWidgetContainer();
 			document.body.appendChild(this.container);
+			if (!this.config.enabled) this.hide();
 			this.currentLeft = window.innerWidth - 120 - 24;
 			this.currentTop = window.innerHeight - 120 - 24;
 			this.updatePosition();
@@ -2390,6 +2396,12 @@ ${e.errors.join(`
 				if (this.container.classList.contains("vt-mini")) this.setWidgetSize(Math.max(40, Math.round(this.config.size * .4)));
 				setTimeout(this.snapToEdgeHandler, 50);
 			}
+			if (typeof newConfig.enabled === "boolean") {
+				if (this.container) {
+					if (newConfig.enabled) this.show();
+					else this.hide();
+				}
+			}
 		}
 		destroy() {
 			this.cleanupHooks.forEach((hook) => hook());
@@ -2439,6 +2451,7 @@ ${e.errors.join(`
 	exports.destroyVirtualTrackball = destroyVirtualTrackball;
 	exports.hideVirtualTrackball = hideVirtualTrackball;
 	exports.initVirtualTrackball = initVirtualTrackball;
+	exports.isIOSLike = isIOSLike;
 	exports.updateVirtualTrackballConfig = updateVirtualTrackballConfig;
 	return exports;
 })({});

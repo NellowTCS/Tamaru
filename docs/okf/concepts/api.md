@@ -3,10 +3,10 @@ type: api
 title: "API Reference"
 source: "https://nellowtcs.me/Tamaru/docs/api/"
 path: /api/
-updated: 2026-12-14
+updated: 2026-12-28
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-14T08:51:22.026Z"
+  generated_at: "2026-12-28T16:02:03.600Z"
 ---
 ---
 title: "API Reference"

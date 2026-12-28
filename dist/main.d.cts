@@ -1,6 +1,7 @@
 type TamaruTheme = "default" | "aqua" | "red" | "glossy" | "metal" | "neon" | "sunset";
 type TamaruScrollMode = "page" | "nearest" | "horizontal" | "momentum";
 interface TamaruConfig {
+  enabled?: boolean;
   sound?: boolean;
   rollSoundLevel?: number;
   haptics?: boolean;
@@ -18,6 +19,10 @@ interface TamaruConfig {
   stickModeTargetCycleKey?: "Shift" | "Alt" | "Control" | "Meta" | "None";
   stickModeCycleSnap?: boolean;
 }
+/**
+ * Detects iOS-like platforms: iPhone/iPad/iPod, or macOS with touch support
+ */
+export declare function isIOSLike(): boolean;
 export declare function initVirtualTrackball(config?: TamaruConfig): void;
 export declare function updateVirtualTrackballConfig(newConfig: Partial<TamaruConfig>): void;
 export declare function destroyVirtualTrackball(): void;
